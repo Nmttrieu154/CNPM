@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Thanh toán{% endblock %}
+
+{% block content %}
+
+<div class="checkout-container">
+
+    <div class="checkout-box">
+
+        <h2>💳 Thanh toán đơn hàng</h2>
+
+      <form method="POST">
+    {% csrf_token %}
+
+    <div class="form-group">
+        <label>Họ và tên</label>
+        {{ form.fullname }}
+    </div>
+
+    <div class="form-group">
+        <label>Số điện thoại</label>
+        {{ form.phone }}
+    </div>
+
+    <div class="form-group">
+        <label>Địa chỉ giao hàng</label>
+        {{ form.address }}
+    </div>
+
+    <button type="submit" class="checkout-btn">
+        Đặt hàng
+    </button>
+
+</form>
+
+    </div>
+
+</div>
+
+{% endblock %}

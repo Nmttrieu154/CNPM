@@ -1,0 +1,76 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Goat Shop Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            🐐 Goat Shop
+        </div>
+
+        <ul>
+
+            <li><a href="/dashboard/">Dashboard</a></li>
+
+            <li><a href="/dashboard/categories/">Danh mục</a></li>
+
+            <li><a href="{% url 'product_list' %}">
+                Sản phẩm
+            </a></li>
+
+            <li>
+                <a href="{% url 'order_list' %}">
+                    Đơn hàng
+                </a>
+            </li>
+
+            <li><a href="#">Người dùng</a></li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main -->
+
+    <div class="main">
+
+        <header class="header">
+
+            <h2>Dashboard</h2>
+
+            <strong>Administrator</strong>
+
+        </header>
+
+        <div class="content">
+
+            {% block content %}
+
+            {% endblock %}
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

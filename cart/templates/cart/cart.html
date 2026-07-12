@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block title %}Giỏ hàng{% endblock %}
+
+{% block content %}
+
+<div class="cart-container">
+
+    <div class="cart-left">
+
+        <h2>🛒 Giỏ hàng của bạn</h2>
+
+        {% if products %}
+
+            {% for item in products %}
+
+            <div class="cart-item">
+
+                <div class="cart-image">
+
+                    {% if item.product.image %}
+                        <img src="{{ item.product.image.url }}">
+                    {% endif %}
+
+                </div>
+
+                <div class="cart-info">
+
+                    <h3>{{ item.product.name }}</h3>
+
+                    <p>{{ item.product.category.name }}</p>
+
+                    <div class="price">
+
+                        {{ item.product.price }} đ
+
+                    </div>
+
+                </div>
+
+                <div class="cart-qty">
+
+                    <a href="{% url 'cart_decrease' item.product.id %}">−</a>
+
+                    <span>{{ item.quantity }}</span>
+
+                    <a href="{% url 'cart_increase' item.product.id %}">+</a>
+
+                </div>
+
+                <div class="cart-total">
+
+                    {{ item.subtotal }} đ
+
+                </div>
+
+                <div class="cart-delete">
+
+                    <a href="{% url 'cart_remove' item.product.id %}">
+                        🗑
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-cart">
+
+                <h2>🛒 Giỏ hàng trống</h2>
+
+                <a href="/">Tiếp tục mua sắm</a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <div class="cart-right">
+
+        <h3>Tổng đơn hàng</h3>
+
+        <div class="summary">
+
+            <p>Tạm tính</p>
+
+            <span>{{ total }} đ</span>
+
+        </div>
+
+        <div class="summary">
+
+            <p>Phí vận chuyển</p>
+
+            <span>0 đ</span>
+
+        </div>
+
+        <hr>
+
+        <div class="summary total">
+
+            <p>Tổng cộng</p>
+
+            <span>{{ total }} đ</span>
+
+        </div>
+
+        <a href="{% url 'checkout' %}" class="checkout-btn">
+            💳 Thanh toán
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
+

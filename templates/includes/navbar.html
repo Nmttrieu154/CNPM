@@ -1,0 +1,64 @@
+{% load static %}
+
+<header class="header">
+
+    <div class="top-header">
+
+        <div class="logo">
+            <a href="/">
+                🐐 <span>Goat Shop</span>
+            </a>
+        </div>
+
+        <div class="search-box">
+            <form action="{% url 'home' %}" method="GET" class="search-form">
+
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="Tìm kiếm sản phẩm..."
+                    value="{{ request.GET.q }}"
+                >
+
+                <button type="submit">
+                    🔍
+                </button>
+
+            </form>
+        </div>
+
+        <div class="header-right">
+
+            <a href="#">Đăng nhập</a>
+
+            <a href="#">Đăng ký</a>
+
+            <a href="{% url 'cart' %}">
+                🛒 Giỏ hàng
+            </a>
+
+        </div>
+
+    </div>
+
+    <nav class="menu">
+
+        <ul>
+
+            <li><a href="/">Trang chủ</a></li>
+
+            <li><a href="#">Laptop</a></li>
+
+            <li><a href="#">Điện thoại</a></li>
+
+            <li><a href="#">Tai nghe</a></li>
+
+            <li><a href="#">Đồng hồ</a></li>
+
+            <li><a href="#">Liên hệ</a></li>
+
+        </ul>
+
+    </nav>
+
+</header>

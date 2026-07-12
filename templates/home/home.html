@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Goat Shop
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-left">
+
+        <h1>Mua sắm thông minh</h1>
+
+        <p>
+            Hàng chính hãng 100%<br>
+            Miễn phí vận chuyển toàn quốc.
+        </p>
+
+        <a href="#" class="btn">
+            Mua ngay
+        </a>
+
+    </div>
+
+    <div class="hero-right">
+
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=700" alt="Banner">
+
+    </div>
+
+</section>
+
+<section class="category">
+
+    <h2 class="title">Danh mục nổi bật</h2>
+
+   <div class="category-list">
+
+    {% for category in categories %}
+
+    <div class="category-card">
+
+     {% if category.image %}
+    <img src="{{ category.image.url }}" alt="{{ category.name }}">
+        {% else %}
+            <img src="/static/images/no-image.png" alt="No Image">
+        {% endif %}
+
+        <h3>{{ category.name }}</h3>
+
+    </div>
+
+    {% empty %}
+
+    <h3>Chưa có danh mục.</h3>
+
+    {% endfor %}
+
+</div>
+
+</section>
+
+<section class="products">
+
+    <h2 class="title">Sản phẩm nổi bật</h2>
+
+    <div class="product-list">
+
+      <div class="product-list">
+
+    {% for product in products %}
+
+    <div class="product-card">
+
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        {% else %}
+            <img src="/static/images/no-image.png" alt="No image">
+        {% endif %}
+
+        <div class="product-info">
+
+            <h3>{{ product.name }}</h3>
+
+            <p>{{ product.category.name }}</p>
+
+            <div class="price">
+
+                {{ product.price }} đ
+
+            </div>
+
+            <a href="{% url 'cart_add' product.id %}">
+                <button>
+                Thêm vào giỏ
+                </button>
+                </a>
+        </div>
+    </div>
+
+    {% empty %}
+
+    <h3>Chưa có sản phẩm.</h3>
+
+    {% endfor %}
+
+</div>
+
+    </div>
+
+</section>
+
+{% endblock %}

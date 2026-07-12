@@ -1,0 +1,76 @@
+{% extends 'dashboard/base.html' %}
+
+{% block content %}
+
+<h2>Danh sách danh mục</h2>
+
+<a href="{% url 'category_add' %}" class="btn-add">+ Thêm danh mục</a>
+
+<table class="table">
+
+    <tr>
+
+        <th>ID</th>
+
+        <th>Tên</th>
+
+        <th>Slug</th>
+
+        <th>Ảnh</th>
+
+        <th>Thao tác</th>
+
+    </tr>
+
+    {% for category in categories %}
+
+    <tr>
+
+        <td>{{ category.id }}</td>
+
+        <td>{{ category.name }}</td>
+
+        <td>{{ category.slug }}</td>
+
+        <td>
+
+            {% if category.image %}
+                <img src="{{ category.image.url }}" class="table-image">
+            {% else %}
+                <img src="/static/images/no-image.png" class="table-image">
+            {% endif %}
+
+        </td>
+
+        <td>
+
+            <a href="{% url 'category_edit' category.id %}">
+            <button class="btn-edit">Sửa</button>
+        </a>
+
+        <a href="{% url 'category_delete' category.id %}"
+        onclick="return confirm('Bạn có chắc muốn xóa?')">
+            <button class="btn-delete">Xóa</button>
+        </a>
+
+        </td>
+
+    </tr>
+
+    {% empty %}
+
+    <tr>
+
+        <td colspan="5">
+
+            Chưa có danh mục.
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

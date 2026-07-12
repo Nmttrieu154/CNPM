@@ -1,0 +1,102 @@
+{% extends 'dashboard/base.html' %}
+
+{% block content %}
+
+<h2>Danh sách sản phẩm</h2>
+
+<a href="{% url 'product_add' %}" class="btn-add">
+    + Thêm sản phẩm
+</a>
+
+<table class="table">
+
+    <thead>
+
+    <tr>
+
+        <th>ID</th>
+        <th>Ảnh</th>
+        <th>Tên</th>
+        <th>Danh mục</th>
+        <th>Giá</th>
+        <th>Tồn kho</th>
+        <th>Trạng thái</th>
+        <th>Thao tác</th>
+
+    </tr>
+
+    </thead>
+
+    <tbody>
+
+    {% for product in products %}
+
+    <tr>
+
+        <td>{{ product.id }}</td>
+
+        <td>
+
+            {% if product.image %}
+                <img src="{{ product.image.url }}"
+                     class="table-image">
+            {% endif %}
+
+        </td>
+
+        <td>{{ product.name }}</td>
+
+        <td>{{ product.category.name }}</td>
+
+        <td>{{ product.price }} đ</td>
+
+        <td>{{ product.stock }}</td>
+
+        <td>
+
+            {% if product.is_available %}
+
+                ✅ Còn bán
+
+            {% else %}
+
+                ❌ Ngừng bán
+
+            {% endif %}
+
+        </td>
+
+        <td>
+
+            <a href="{% url 'product_edit' product.id %}">
+                <button class="btn-edit">Sửa</button>
+            </a>
+
+            <a href="{% url 'product_delete' product.id %}"
+            onclick="return confirm('Bạn có chắc muốn xóa sản phẩm này?')">
+                <button class="btn-delete">Xóa</button>
+            </a>
+
+        </td>
+
+    </tr>
+
+    {% empty %}
+
+    <tr>
+
+        <td colspan="8">
+
+            Chưa có sản phẩm.
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}
